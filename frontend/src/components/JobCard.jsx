@@ -1,15 +1,12 @@
 function JobCard({ job, onDelete, onEdit, isDeleting }) {
-  // Parse time slots from job data
   const getTimeSlots = () => {
     if (!job.timeSlots) return null;
     
     try {
-      // Handle both string and object formats
       const slots = typeof job.timeSlots === 'string' 
         ? JSON.parse(job.timeSlots)
         : job.timeSlots;
-        
-      // Check if we have any time slots
+
       const hasSlots = Object.entries(slots).some(([_, timeArray]) => 
         Array.isArray(timeArray) && timeArray.length > 0
       );
@@ -23,7 +20,6 @@ function JobCard({ job, onDelete, onEdit, isDeleting }) {
     }
   };
   
-  // Format date for display
   const formatDate = (dateString) => {
     try {
       const date = new Date(dateString);
@@ -37,10 +33,8 @@ function JobCard({ job, onDelete, onEdit, isDeleting }) {
     }
   };
 
-  // Get parsed time slots
   const timeSlots = getTimeSlots();
 
-  // Count total available slots
   const totalSlots = timeSlots ? 
     Object.values(timeSlots).reduce((total, slots) => 
       total + (Array.isArray(slots) ? slots.length : 0), 0) : 0;

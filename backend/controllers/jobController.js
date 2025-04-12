@@ -1,6 +1,5 @@
 const db = require('../config/db');
 
-// Create a new job
 exports.createJob = (req, res) => {
   const { title, description, requirements, timeSlots  } = req.body;
   const timeSlotsSerialized = typeof timeSlots === 'object' ? 
@@ -13,7 +12,6 @@ exports.createJob = (req, res) => {
   });
 };
 
-// Get all jobs
 exports.getJobs = (req, res) => {
   db.query('SELECT * FROM jobs', (err, results) => {
     if (err) return res.status(500).json({ error: err });
@@ -21,7 +19,6 @@ exports.getJobs = (req, res) => {
   });
 };
 
-// Get single job
 exports.getJobById = (req, res) => {
   const { id } = req.params;
   db.query('SELECT * FROM jobs WHERE id = ?', [id], (err, results) => {
@@ -30,8 +27,6 @@ exports.getJobById = (req, res) => {
     res.json(results[0]);
   });
 };
-
-// Update job
 exports.updateJob = (req, res) => {
   const { id } = req.params;
   const { title, description, requirements, timeSlots  } = req.body;
@@ -44,7 +39,6 @@ exports.updateJob = (req, res) => {
   });
 };
 
-// Delete job
 exports.deleteJob = (req, res) => {
   const { id } = req.params;
   db.query('DELETE FROM jobs WHERE id = ?', [id], (err, result) => {

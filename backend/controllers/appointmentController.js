@@ -1,6 +1,6 @@
 const db = require('../config/db');
 
-// Get all appointments
+
 exports.getAllAppointments = (req, res) => {
   db.query('SELECT * FROM appointments', (err, results) => {
     if (err) return res.status(500).json({ error: err });
@@ -8,7 +8,6 @@ exports.getAllAppointments = (req, res) => {
   });
 };
 
-// Get single appointment
 exports.getAppointmentById = (req, res) => {
   const { id } = req.params;
   db.query('SELECT * FROM appointments WHERE id = ?', [id], (err, result) => {
@@ -17,7 +16,7 @@ exports.getAppointmentById = (req, res) => {
   });
 };
 
-// Create appointment
+
 exports.createAppointment = (req, res) => {
   console.log(req.body);
 
@@ -31,7 +30,7 @@ exports.createAppointment = (req, res) => {
     });
 };
 
-// Update appointment
+
 exports.updateAppointment = (req, res) => {
   const { id } = req.params;
   const {status } = req.body;
@@ -42,7 +41,7 @@ exports.updateAppointment = (req, res) => {
     });
 };
 
-// Delete appointment
+
 exports.deleteAppointment = (req, res) => {
   const { id } = req.params;
   db.query('DELETE FROM appointments WHERE id = ?', [id], (err) => {

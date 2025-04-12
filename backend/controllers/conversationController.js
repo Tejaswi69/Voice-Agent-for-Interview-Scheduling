@@ -1,6 +1,5 @@
 const db = require('../config/db');
 
-// Get all conversations
 exports.getAllConversations = (req, res) => {
   db.query('SELECT * FROM conversations', (err, results) => {
     if (err) return res.status(500).json({ error: err });
@@ -8,7 +7,6 @@ exports.getAllConversations = (req, res) => {
   });
 };
 
-// Get single conversation
 exports.getConversationById = (req, res) => {
   const { id } = req.params;
   db.query('SELECT * FROM conversations WHERE id = ?', [id], (err, result) => {
@@ -17,7 +15,7 @@ exports.getConversationById = (req, res) => {
   });
 };
 
-// Create conversation
+
 exports.createConversation = (req, res) => {
   const { candidate_id, transcript, entities_extracted } = req.body;
   db.query('INSERT INTO conversations (candidate_id, transcript, entities_extracted) VALUES (?, ?, ?)',
@@ -27,7 +25,6 @@ exports.createConversation = (req, res) => {
     });
 };
 
-// Update conversation
 exports.updateConversation = (req, res) => {
   const { id } = req.params;
   const { candidate_id, message } = req.body;
@@ -38,7 +35,7 @@ exports.updateConversation = (req, res) => {
     });
 };
 
-// Delete conversation
+
 exports.deleteConversation = (req, res) => {
   const { id } = req.params;
   db.query('DELETE FROM conversations WHERE id = ?', [id], (err) => {

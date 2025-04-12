@@ -1,6 +1,6 @@
 # 🗣️ Voice-Driven Interview Scheduling Dashboard
 
-A full-stack web application that allows admins to manage jobs, candidates, and appointments using a voice-driven interface. Built with **React**, **Node.js**, **Express**, **MySQL**, **Vosk (Speech-to-Text)**, **Mozilla TTS**, and **Rasa/Mycroft** for dialog management.
+A full-stack web application that allows admins to manage jobs, candidates, and appointments using a voice-driven interface. Built with **React**, **Node.js**, **Express**, **MySQL**
 
 ---
 

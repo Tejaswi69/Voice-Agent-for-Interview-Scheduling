@@ -3,15 +3,13 @@ import React, { useEffect, useRef, useState } from "react";
 import toast, { Toaster } from 'react-hot-toast';
 
 const Conversation = () => {
-  // Constants and refs
   const COMPANY = "Interactly";
   const API_BASE_URL = "http://localhost:5000/api";
   const synth = window.speechSynthesis;
   const recognitionRef = useRef(null);
 
-  // Combined state
+
   const [state, setState] = useState({
-    // Conversation state
     currentQuestionIndex: -1,
     profile: null,
     jobTitle: "",
@@ -20,7 +18,7 @@ const Conversation = () => {
     isListening: false,
     isSpeaking: false,
 
-    // UI state
+  
     candidates: [],
     selectedCandidate: null,
     jobs: [],
@@ -30,7 +28,6 @@ const Conversation = () => {
     errorMessage: ""
   });
 
-  // Questions sequence
   const questions = [
     { field: "interest", question: "Are you interested in this role?" },
     { field: "notice_period", question: "What is your current notice period?" },
@@ -39,7 +36,6 @@ const Conversation = () => {
     { field: "confirmation", question: "We've scheduled your interview on [Date/Time]. Is that correct?" }
   ];
 
-  // Initialize speech recognition once
   useEffect(() => {
     if (!recognitionRef.current) {
       recognitionRef.current = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
@@ -55,18 +51,15 @@ const Conversation = () => {
     return () => stopEverything();
   }, []);
 
-  // Fetch initial candidates and jobs
   const fetchInitialData = async () => {
     setState(prev => ({ ...prev, isLoading: true }));
 
     try {
-      // Fetch candidates and jobs in parallel
       const [candidatesRes, jobsRes] = await Promise.all([
         axios.get(`${API_BASE_URL}/candidates`),
         axios.get(`${API_BASE_URL}/jobs`)
       ]);
 
-      // Set default job if available
       const defaultJob = jobsRes.data.length > 0 ? jobsRes.data[0] : null;
 
       setState(prev => ({
@@ -86,13 +79,12 @@ const Conversation = () => {
     }
   };
 
-  // Speech recognition setup
+
   useEffect(() => {
     const recognition = recognitionRef.current;
     if (!recognition) return;
 
     if (state.isListening) {
-      // Set up handlers
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
         stopListening();
@@ -113,7 +105,6 @@ const Conversation = () => {
         setState(prev => ({ ...prev, isListening: false }));
       };
 
-      // Start recognition with a small delay
       setTimeout(() => {
         try {
           recognition.start();
@@ -123,19 +114,16 @@ const Conversation = () => {
         }
       }, 50);
     } else {
-      // Clean up handlers when not listening
       recognition.onresult = null;
       recognition.onerror = null;
       recognition.onend = null;
     }
   }, [state.isListening]);
 
-  // Process user's response
   const processUserResponse = (text, questionIndex) => {
     const currentQ = questions[questionIndex];
     const entities = extractEntities(text, currentQ.field);
 
-    // Update state with new log entry and answers
     setState(prev => {
       const newLog = {
         question: currentQ.question,
@@ -155,7 +143,6 @@ const Conversation = () => {
       };
     });
 
-    // Either continue to next question or finish
     if (questionIndex + 1 < questions.length) {
       continueToNextQuestion(questionIndex + 1, entities);
     } else {
@@ -163,19 +150,15 @@ const Conversation = () => {
     }
   };
 
-  // Move to next question
   const continueToNextQuestion = (nextIndex, entities) => {
-    // Update question index
     setState(prev => ({
       ...prev,
       currentQuestionIndex: nextIndex
     }));
 
-    // Add delay to ensure state is updated
     setTimeout(() => {
       let nextQuestion = questions[nextIndex].question;
 
-      // Special handling for confirmation question
       if (questions[nextIndex].field === "confirmation") {
         const formattedDate = entities?.formatted_date ||
           state.answers.formatted_date ||
@@ -186,7 +169,6 @@ const Conversation = () => {
         nextQuestion = nextQuestion.replace("[Date/Time]", `${formattedDate} at ${interviewTime}`);
       }
 
-      // Speak question then listen
       speak(nextQuestion, () => {
         setTimeout(startListening, 300);
       });
@@ -194,7 +176,6 @@ const Conversation = () => {
   };
 
   const convertTimeToISO = (timeString) => {
-    // Assuming timeString is in format like "3:00 PM" or "15:00"
     let hours, minutes;
     
     if (timeString.includes(':')) {
@@ -210,19 +191,17 @@ const Conversation = () => {
       
       minutes = parseInt(minutePart.replace(/[^0-9]/g, ''));
     } else {
-      // If time is just a number like "15"
       hours = parseInt(timeString);
       minutes = 0;
     }
-    
-    // Ensure 2 digits
+
     const hoursStr = hours.toString().padStart(2, '0');
     const minutesStr = minutes.toString().padStart(2, '0');
     
     return `${hoursStr}:${minutesStr}:00`;
   };
 
-  // Extract entities from response
+ 
   const extractEntities = (text, field) => {
     switch (field) {
       case "interest":
@@ -240,14 +219,14 @@ const Conversation = () => {
         };
 
       case "availability":
-        // Extract day of week and time
+       
         const dayMatch = text.match(/\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i);
         const dayOfWeek = dayMatch ? dayMatch[0] : null;
 
         const timeMatch = text.match(/\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b/i);
         const timeOfDay = timeMatch ? timeMatch[0] : "10:00 AM";
 
-        // Calculate actual date
+     
         let interviewDate = "";
         let formattedDate = "";
 
@@ -272,7 +251,7 @@ const Conversation = () => {
             })}`;
           }
         } else {
-          // Default to next Monday
+       
           const today = new Date();
           const daysUntilMonday = (1 + 7 - today.getDay()) % 7 || 7;
 
@@ -299,7 +278,7 @@ const Conversation = () => {
     }
   };
 
-  // Text-to-speech with callback
+
   const speak = (text, callback) => {
     setState(prev => ({ ...prev, isSpeaking: true }));
 
@@ -319,7 +298,7 @@ const Conversation = () => {
     synth.speak(utterance);
   };
 
-  // Start listening
+ 
   const startListening = () => {
     if (!state.isSpeaking) {
       setState(prev => ({ ...prev, isListening: true }));
@@ -328,7 +307,7 @@ const Conversation = () => {
     }
   };
 
-  // Stop listening
+ 
   const stopListening = () => {
     if (recognitionRef.current) {
       try {
@@ -340,7 +319,7 @@ const Conversation = () => {
     setState(prev => ({ ...prev, isListening: false }));
   };
 
-  // Stop all audio
+
   const stopEverything = () => {
     if (synth.speaking) {
       synth.cancel();
@@ -355,7 +334,7 @@ const Conversation = () => {
     }));
   };
 
-  // Start interview
+ 
   const startConversation = async () => {
     if (!state.selectedCandidate) {
       setState(prev => ({ ...prev, errorMessage: "Please select a candidate" }));
@@ -367,11 +346,9 @@ const Conversation = () => {
       return;
     }
 
-    // Clear any previous errors and stop any active audio
     setState(prev => ({ ...prev, errorMessage: "" }));
     stopEverything();
 
-    // Reset conversation state
     setState(prev => ({
       ...prev,
       currentQuestionIndex: -1,

@@ -19,17 +19,14 @@ const Job = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [showTimeSlots, setShowTimeSlots] = useState(false);
 
-  // Generate next week's dates
   const getNextWeekDates = () => {
     const today = new Date();
     const nextWeekDates = [];
     
-    // Start from next Monday
     const daysUntilMonday = (1 + 7 - today.getDay()) % 7 || 7;
     const startDate = new Date(today);
     startDate.setDate(today.getDate() + daysUntilMonday);
     
-    // Get 5 weekdays (Monday to Friday)
     for (let i = 0; i < 5; i++) {
       const date = new Date(startDate);
       date.setDate(startDate.getDate() + i);
@@ -40,15 +37,13 @@ const Job = () => {
   };
 
   const nextWeekDates = getNextWeekDates();
-  
-  // Time slots available
+
   const timeSlots = [
     '09:00 AM', '10:00 AM', '11:00 AM', 
     '12:00 PM', '01:00 PM', '02:00 PM', 
     '03:00 PM', '04:00 PM', '05:00 PM'
   ];
 
-  // Initialize selected time slots
   useEffect(() => {
     const initialTimeSlots = {};
     nextWeekDates.forEach(date => {
@@ -62,7 +57,6 @@ const Job = () => {
     }));
   }, []);
 
-  // Fetch existing jobs
   useEffect(() => {
     fetchJobs();
     
@@ -83,17 +77,15 @@ const Job = () => {
     }
   };
 
-  // Handle time slot selection
+
   const toggleTimeSlot = (dateStr, timeSlot) => {
     setForm(prev => {
       const currentSlots = prev.timeSlots[dateStr] || [];
       let newSlots;
       
       if (currentSlots.includes(timeSlot)) {
-        // Remove slot if already selected
         newSlots = currentSlots.filter(slot => slot !== timeSlot);
       } else {
-        // Add slot if not selected
         newSlots = [...currentSlots, timeSlot];
       }
       

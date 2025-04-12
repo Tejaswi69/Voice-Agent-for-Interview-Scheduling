@@ -1,6 +1,5 @@
 const db = require('../config/db');
 
-// Get all candidates
 exports.getAllCandidates = (req, res) => {
   db.query('SELECT * FROM candidates', (err, results) => {
     if (err) return res.status(500).json({ error: err });
@@ -8,7 +7,7 @@ exports.getAllCandidates = (req, res) => {
   });
 };
 
-// Get candidate by ID
+
 exports.getCandidateById = (req, res) => {
   const { id } = req.params;
   db.query('SELECT * FROM candidates WHERE id = ?', [id], (err, result) => {
@@ -18,7 +17,7 @@ exports.getCandidateById = (req, res) => {
   });
 };
 
-// Create a candidate
+
 exports.createCandidate = (req, res) => {
   const {
     name,
@@ -33,7 +32,6 @@ exports.createCandidate = (req, res) => {
     (err, result) => {
       if (err) return res.status(500).json({ error: err });
 
-      // 👇 Fetch full row including created_at after insert
       db.query('SELECT * FROM candidates WHERE id = ?', [result.insertId], (err2, rows) => {
         if (err2) return res.status(500).json({ error: err2 });
         res.status(201).json(rows[0]);
@@ -42,7 +40,6 @@ exports.createCandidate = (req, res) => {
   );
 };
 
-// Update a candidate
 exports.updateCandidate = (req, res) => {
   const { id } = req.params;
   const {
@@ -67,7 +64,6 @@ exports.updateCandidate = (req, res) => {
   );
 };
 
-// Delete a candidate
 exports.deleteCandidate = (req, res) => {
   const { id } = req.params;
   db.query('DELETE FROM candidates WHERE id = ?', [id], (err, result) => {

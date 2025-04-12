@@ -13,7 +13,6 @@ const Candidate = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
 
-  // Fetch all candidates
   const fetchCandidates = async () => {
     setIsLoading(true);
     try {
@@ -27,7 +26,6 @@ const Candidate = () => {
     }
   };
 
-  // Delete a candidate
   const deleteCandidate = async (id) => {
     setDeletingId(id);
     try {
@@ -46,7 +44,6 @@ const Candidate = () => {
     fetchCandidates();
   }, []);
 
-  // To create a candidate
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
