@@ -13,14 +13,14 @@ const Navbar = () => {
 
   return (
     <nav className="bg-white shadow px-6 py-4 flex justify-between items-center sticky top-0 z-50">
-      <h1 className="text-xl font-bold text-blue-600">Interactly</h1>
+      <h1 className="text-xl font-bold text-blue-700">Interactly</h1>
       <div className="flex gap-6">
         {navItems.map(({ label, path }) => (
           <Link
             key={path}
             to={path}
-            className={`text-gray-700 hover:text-blue-600 transition duration-150 ${
-              pathname === path ? "font-semibold underline underline-offset-4" : ""
+            className={`text-gray-1000 hover:text-blue-600 transition duration-150 ${
+              pathname === path ? "font-bold underline underline-offset-4" : ""
             }`}
           >
             {label}

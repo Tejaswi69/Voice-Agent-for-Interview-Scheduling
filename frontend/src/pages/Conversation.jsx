@@ -106,6 +106,7 @@ const Conversation = () => {
         if (event.error !== 'no-speech' && event.error !== 'aborted') {
           speak("Could you please repeat that?", () => startListening());
         }
+          
       };
 
       recognition.onend = () => {
@@ -454,6 +455,8 @@ const Conversation = () => {
         entities_extracted: entitiesExtracted
       });
       console.log(answers);
+      console.log("Profile ID:", profile?.id);
+      console.log("Job ID:", selectedJob?.id);
 
       await axios.post(`${API_BASE_URL}/appointments`, {
         candidate_id: profile.id,

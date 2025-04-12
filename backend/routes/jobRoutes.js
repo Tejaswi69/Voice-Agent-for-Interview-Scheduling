@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {
-  getJobs,         // ✅ matches the controller
+  getJobs,         
   getJobById,
   createJob,
   updateJob,
