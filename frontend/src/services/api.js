@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: 'https://voice-agent-for-interview-schedulin-delta.vercel.app/api',
 });
 
 export default api;
